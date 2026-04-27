@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dean Transportation — ROI Intake | Samsara</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#00263E;--navy-xlight:#E8EFF4;
+  --accent:#4A9FD4;
+  --white:#fff;--gray-50:#F7F8FA;--gray-200:#D8DCE2;--gray-400:#9BA3AE;--gray-600:#5A6472;--gray-800:#2D3541;
+  --green:#0E7C4A;--green-light:#E6F4EE;--green-border:#A8D8BC;
+  --radius:6px;--radius-lg:10px;
+  --shadow:0 1px 3px rgba(0,38,62,.08),0 1px 2px rgba(0,38,62,.04);
+  --shadow-md:0 4px 12px rgba(0,38,62,.10);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--gray-50);color:var(--gray-800);font-size:14px;line-height:1.5;min-height:100vh;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.logo-wordmark{color:#fff;font-size:16px;font-weight:600;letter-spacing:-.3px;flex-shrink:0;}
+.topbar-meta{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.02em;flex-shrink:0;}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.btn-email{display:flex;align-items:center;gap:6px;background:#1a7340;color:#fff;border:none;border-radius:var(--radius);padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;font-family:inherit;}
+.btn-email:hover{background:#155c33;}
+.btn-email:active{transform:scale(.98);}
+.btn-export{display:flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,transform .1s;font-family:inherit;}
+.btn-export:hover{background:#3a8bbf;}
+.btn-export:active{transform:scale(.98);}
+
+/* ── PROGRESS BAR ── */
+.progress-bar{background:var(--navy);padding:8px 24px 10px;border-bottom:1px solid rgba(255,255,255,.08);}
+.progress-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;}
+.progress-label{font-size:11px;color:rgba(255,255,255,.6);white-space:nowrap;}
+.progress-track{flex:1;height:5px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;background:#2ECC71;border-radius:10px;transition:width .3s ease;}
+.progress-count{font-size:11px;color:rgba(255,255,255,.6);white-space:nowrap;}
+.save-status{font-size:11px;color:rgba(255,255,255,.4);white-space:nowrap;display:flex;align-items:center;gap:5px;}
+.save-dot{width:6px;height:6px;border-radius:50%;background:#2ECC71;opacity:.4;}
+.save-dot.pulse{animation:savepulse 1.4s ease forwards;}
+@keyframes savepulse{0%{opacity:1;transform:scale(1);}50%{opacity:1;transform:scale(1.5);}100%{opacity:.4;transform:scale(1);}}
+.clear-btn{font-size:10px;color:rgba(255,255,255,.25);background:none;border:none;cursor:pointer;padding:2px 6px;font-family:inherit;transition:color .15s;text-decoration:underline;text-underline-offset:2px;}
+.clear-btn:hover{color:rgba(255,120,120,.8);}
+
+/* ── LAYOUT ── */
+.page{max-width:900px;margin:0 auto;padding:28px 24px 64px;}
+.page-header{background:var(--navy);border-radius:var(--radius-lg);padding:28px 32px;margin-bottom:24px;}
+.page-header h1{color:#fff;font-size:22px;font-weight:700;letter-spacing:-.4px;margin-bottom:4px;}
+.page-header p{color:rgba(255,255,255,.6);font-size:13px;max-width:520px;}
+.header-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+
+/* ── SUMMARY CARDS ── */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:24px;}
+.sum-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:14px 16px;box-shadow:var(--shadow);}
+.sum-card .sc-label{font-size:11px;color:var(--gray-400);font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.sum-card .sc-value{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.5px;}
+.sum-card .sc-sub{font-size:11px;color:var(--gray-400);margin-top:2px;}
+
+/* ── HARDWARE BOX ── */
+.hw-box{background:var(--navy-xlight);border:1px solid #C5D4DF;border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.hw-label{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;margin-right:4px;flex-shrink:0;}
+.hw-chip{background:var(--navy);color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;white-space:nowrap;}
+.hw-loc{margin-left:auto;font-size:11px;color:var(--gray-600);}
+
+/* ── SECTION ── */
+.section{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-lg);margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden;}
+.section-head{background:var(--navy);padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.section-head h2{color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;}
+.pbo-tag{font-size:10px;background:rgba(74,159,212,.25);border:1px solid rgba(74,159,212,.4);color:#A8D8F0;padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:.02em;}
+.section-body{padding:20px;}
+.section-completion{margin-left:auto;font-size:10px;color:rgba(255,255,255,.55);font-weight:500;white-space:nowrap;}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;}
+
+/* ── FIELD ── */
+.fi{display:flex;flex-direction:column;gap:5px;position:relative;}
+.fi label{font-size:11px;font-weight:700;color:var(--gray-600);text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.fi .input-wrap{position:relative;display:flex;align-items:center;}
+.fi input,.fi select{font-size:14px;padding:8px 11px;padding-right:32px;border:1.5px solid var(--gray-200);border-radius:var(--radius);background:var(--white);color:var(--gray-800);width:100%;transition:border-color .15s,box-shadow .15s,background .2s;font-family:inherit;appearance:none;}
+.fi select{padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239BA3AE' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;}
+.fi input:focus,.fi select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,38,62,.08);}
+.fi input.bm{background:var(--navy-xlight);border-color:#C5D4DF;color:var(--navy);font-weight:500;}
+.fi input.bm:focus{background:var(--white);border-color:var(--navy);}
+
+/* ── GREEN CHECK STATE ── */
+.fi input.filled,.fi select.filled{border-color:var(--green-border);background:var(--green-light);}
+.fi input.bm.filled{background:var(--green-light);border-color:var(--green-border);}
+.check-icon{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:16px;height:16px;background:var(--green);border-radius:50%;display:none;align-items:center;justify-content:center;flex-shrink:0;pointer-events:none;}
+.check-icon svg{display:block;}
+.fi input.filled~.check-icon,.fi select.filled~.check-icon{display:flex;}
+
+.bb{font-size:9px;font-weight:700;color:var(--navy);background:#C5D4DF;padding:2px 6px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+.hint{font-size:11px;color:var(--gray-400);line-height:1.4;}
+
+/* ── ADD ROW ── */
+.add-row-area{margin-top:16px;border-top:1px dashed var(--gray-200);padding-top:14px;}
+.custom-rows{display:flex;flex-direction:column;gap:10px;margin-bottom:10px;}
+.custom-row{display:grid;grid-template-columns:1fr 180px 32px;gap:8px;align-items:start;}
+.custom-row input{font-size:13px;padding:7px 10px;border:1.5px solid var(--gray-200);border-radius:var(--radius);background:var(--white);color:var(--gray-800);font-family:inherit;width:100%;}
+.custom-row input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,38,62,.08);}
+.del-btn{width:28px;height:36px;border:1.5px solid var(--gray-200);border-radius:var(--radius);background:var(--white);color:var(--gray-400);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;transition:border-color .15s,color .15s;flex-shrink:0;font-family:inherit;}
+.del-btn:hover{border-color:#E24B4A;color:#E24B4A;}
+.add-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:6px 14px;font-size:12px;font-weight:600;color:var(--gray-600);cursor:pointer;transition:border-color .15s,color .15s,background .15s;font-family:inherit;}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--navy-xlight);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;padding:12px 20px;border-radius:var(--radius-lg);font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none;z-index:999;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+@media(max-width:640px){
+  .page{padding:16px 12px 48px;}
+  .topbar{padding:0 12px;}
+  .topbar-meta{display:none;}
+  .custom-row{grid-template-columns:1fr 110px 32px;}
+  .btn-email span,.btn-export span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="logo-wordmark">samsara</span>
+  <span class="topbar-meta">Business Value · Dean Transportation</span>
+  <div class="topbar-actions">
+    <button class="btn-email" onclick="sendEmail()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Email my answers</span>
+    </button>
+    <button class="btn-export" onclick="exportCSV()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      <span>Export to Sheets</span>
+    </button>
+  </div>
+</nav>
+
+<div class="progress-bar">
+  <div class="progress-inner">
+    <span class="progress-label">Fields completed</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <span class="progress-count" id="prog-count">0 / 0</span>
+    <span class="save-status"><span class="save-dot" id="save-dot"></span><span id="save-ts">Not yet saved</span></span>
+    <button class="clear-btn" onclick="clearSaved()">Clear saved data</button>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Dean Transportation — ROI Intake</h1>
+    <p>Fill in your actual numbers below. Fields pre-filled in blue are industry benchmarks — overwrite any of them with your data. A green checkmark appears as you complete each field.</p>
+    <div class="header-pills">
+      <span class="pill">1,700 buses · 50 locations</span>
+      <span class="pill">National Interstate carrier</span>
+      <span class="pill">Zonar incumbent</span>
+      <span class="pill">Grand Rapids pilot active</span>
+      <span class="pill">50 EVs deployed</span>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="sum-card"><div class="sc-label">Total fleet</div><div class="sc-value" id="s_total">1,700</div><div class="sc-sub">vehicles</div></div>
+    <div class="sum-card"><div class="sc-label">Special ed</div><div class="sc-value" id="s_sped">850</div><div class="sc-sub">buses</div></div>
+    <div class="sum-card"><div class="sc-label">Standard buses</div><div class="sc-value" id="s_std">800</div><div class="sc-sub">diesel</div></div>
+    <div class="sum-card"><div class="sc-label">Vans</div><div class="sc-value" id="s_vans">—</div><div class="sc-sub">para-transit</div></div>
+    <div class="sum-card"><div class="sc-label">EV buses</div><div class="sc-value" id="s_ev">50</div><div class="sc-sub">short routes</div></div>
+    <div class="sum-card"><div class="sc-label">Annual miles</div><div class="sc-value" id="s_miles">25.5M</div><div class="sc-sub">est. total</div></div>
+  </div>
+
+  <div class="hw-box">
+    <span class="hw-label">Trial Hardware</span>
+    <span class="hw-chip">VG55 × 20</span>
+    <span class="hw-chip">CM34 × 20</span>
+    <span class="hw-chip">AI Multicam × 2</span>
+    <span class="hw-loc">900 Union Ave NE · Grand Rapids, MI</span>
+  </div>
+
+  <!-- 1: FLEET OVERVIEW -->
+  <div class="section" data-sec="fleet">
+    <div class="section-head"><h2>Fleet Overview</h2><span class="section-completion" id="sc-fleet"></span></div>
+    <div class="section-body">
+      <div class="g3">
+        <div class="fi"><label>Total vehicles (buses)</label><div class="input-wrap"><input type="number" id="tv" value="1700" oninput="rc();markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Special ed buses</label><div class="input-wrap"><input type="number" id="sv" value="850" oninput="rc();markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Tone-only in-cab alerts; longer dwell times</span></div>
+        <div class="fi"><label>Vans</label><div class="input-wrap"><input type="number" id="vans" placeholder="e.g. 120" oninput="rc();markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Para-transit / support vans in fleet</span></div>
+        <div class="fi"><label>EV buses</label><div class="input-wrap"><input type="number" id="ev" value="50" oninput="rc();markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Short routes; charge state tracked manually</span></div>
+        <div class="fi"><label>Locations / yards</label><div class="input-wrap"><input type="number" id="locs" value="50" oninput="rc();markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">No yard cameras at any site today</span></div>
+        <div class="fi"><label>Drivers (FTE)</label><div class="input-wrap"><input type="number" id="drvrs" value="1800" oninput="rc();markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Vehicles in project scope</label><div class="input-wrap"><input type="number" id="scope_v" value="19" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Grand Rapids pilot; full fleet rollout July</span></div>
+        <div class="fi"><label>Annual miles per vehicle <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="mpy" class="bm" value="15000" oninput="rc();markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">School bus avg: 12,000–18,000 mi/yr</span></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-fleet"></div><button class="add-btn" onclick="addRow('fleet')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 2: ACCIDENT & SAFETY -->
+  <div class="section" data-sec="safety">
+    <div class="section-head"><h2>Accident &amp; Safety Costs</h2><span class="pbo-tag">PBO 1 · Dashcam — Reduce Accidents</span><span class="pbo-tag">PBO 2 · Improve Org Safety</span><span class="pbo-tag">PBO 3 · Exonerate Drivers</span><span class="section-completion" id="sc-safety"></span></div>
+    <div class="section-body">
+      <div class="g2">
+        <div class="fi"><label># accidents per year</label><div class="input-wrap"><input type="number" id="acc_yr" placeholder="e.g. 34" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Industry avg: ~2 per 100 vehicles/yr</span></div>
+        <div class="fi"><label>Accident rate (%) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="acc_rate" class="bm" value="2" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">School bus avg: ~2%; commercial fleet avg: ~20%</span></div>
+        <div class="fi"><label>Direct accident cost — auto claims ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="acc_claims" class="bm" value="22000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Vehicle repair + 3rd party property damage</span></div>
+        <div class="fi"><label>Asset disposal / acquisition cost per accident ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="acc_disposal" class="bm" value="8000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Workers comp per accident ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="acc_wc" class="bm" value="4500" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Litigation fees per accident ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="acc_lit" class="bm" value="9000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">He-said/she-said without footage</span></div>
+        <div class="fi"><label>Other direct accident costs ($)</label><div class="input-wrap"><input type="number" id="acc_other" placeholder="e.g. 1,500" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg vehicle out-of-service days per accident <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="oos_days" class="bm" value="12" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Industry avg: 8–16 days</span></div>
+        <div class="fi"><label>Avg vehicle revenue per day ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="rev_day" class="bm" value="420" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Rental vehicle days (accident downtime)</label><div class="input-wrap"><input type="number" id="acc_rental" placeholder="e.g. 150" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Mobile usage events / 1,000 mi <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="mob_k" class="bm" value="3.2" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Accord metric · baseline from first 3 weeks</span></div>
+        <div class="fi"><label>Severe speeding events / 1,000 mi (15+ mph) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="spd_k" class="bm" value="2.1" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Following distance events / 1,000 mi <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="fol_k" class="bm" value="4.5" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Accord metric · 219 events day 1 across 19 buses</span></div>
+        <div class="fi"><label>Safety events / 1,000 mi <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="saf_k" class="bm" value="14.6" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>No seat belt events / 1,000 mi <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="belt_k" class="bm" value="1.8" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg driver safety score (baseline) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="dscore" class="bm" value="72" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">0–100; industry avg ~70–75</span></div>
+        <div class="fi"><label>Stop arm violations / year</label><div class="input-wrap"><input type="number" id="stop_arm" placeholder="e.g. 120" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Dean exploring district kickback monetization</span></div>
+        <div class="fi"><label>Rolling stop violations / year</label><div class="input-wrap"><input type="number" id="roll_stop" placeholder="e.g. 300" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">5 MPH max per SOP; Christopher flagged</span></div>
+        <div class="fi"><label>Missed child check incidents / year</label><div class="input-wrap"><input type="number" id="child_chk" placeholder="e.g. 4" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Currently manual wand scan (Child Check Mate)</span></div>
+        <div class="fi"><label>% at-fault incidents today <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="at_fault_pct" class="bm" value="60" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Footage retrieval time today (hrs) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="footage_time" class="bm" value="6" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg cost of not-at-fault claim w/o footage ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="exon_cost" class="bm" value="28000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Annual insurance premium ($)</label><div class="input-wrap"><input type="number" id="ins_tot" placeholder="e.g. 3,060,000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">National Interstate — rising premiums flagged</span></div>
+        <div class="fi"><label>Insurance cost per vehicle/yr ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="ins_v" class="bm" value="1800" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Years until insurance renewal</label><div class="input-wrap"><input type="number" id="ins_renew" placeholder="e.g. 2" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Insurance carrier</label><div class="input-wrap"><input type="text" id="ins_carrier" value="National Interstate" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-safety"></div><button class="add-btn" onclick="addRow('safety')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 3: FUEL -->
+  <div class="section" data-sec="fuel">
+    <div class="section-head"><h2>Fuel</h2><span class="pbo-tag">PBO 4 · VG — Improve Fuel Efficiency</span><span class="section-completion" id="sc-fuel"></span></div>
+    <div class="section-body">
+      <div class="g3">
+        <div class="fi"><label>Annual fuel consumption (gal)</label><div class="input-wrap"><input type="number" id="fuel_gal_total" placeholder="e.g. 3,400,000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg cost of fuel ($/gal) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="fuel_gal" class="bm" value="3.80" step="0.01" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Annual fuel cost per vehicle ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="fuel_v" class="bm" value="7600" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">$6,500–$8,500 benchmark</span></div>
+        <div class="fi"><label>Fleet MPG — diesel <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="mpg" class="bm" value="7.5" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">School bus avg: 6–9 MPG</span></div>
+        <div class="fi"><label>% time spent idling <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="idle_pct" class="bm" value="18" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Avg: 15–22% of engine-on time</span></div>
+        <div class="fi"><label>Long idle events / vehicle / mo <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="idle_ev" class="bm" value="8" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Accord metric: 15+ min idle events</span></div>
+        <div class="fi"><label>% fleet eligible for EV transition</label><div class="input-wrap"><input type="number" id="ev_elig" placeholder="e.g. 35" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">50 EVs already deployed on short routes</span></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-fuel"></div><button class="add-btn" onclick="addRow('fuel')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 4: MAINTENANCE -->
+  <div class="section" data-sec="maint">
+    <div class="section-head"><h2>Maintenance</h2><span class="pbo-tag">PBO 5 · VG — Reduce Maintenance Costs</span><span class="section-completion" id="sc-maint"></span></div>
+    <div class="section-body">
+      <div class="g2">
+        <div class="fi"><label>Annual fleet maintenance cost ($)</label><div class="input-wrap"><input type="number" id="maint_total" placeholder="e.g. 14,450,000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg maint. cost per vehicle/yr ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="maint_v" class="bm" value="8500" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Benchmark: $7,000–$10,000</span></div>
+        <div class="fi"><label>Avg maint. downtime per vehicle (days/yr) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="maint_down" class="bm" value="4.5" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Industry avg: 3–6 days/vehicle/yr</span></div>
+        <div class="fi"><label>Roadside breakdowns per year</label><div class="input-wrap"><input type="number" id="roadside_bkdn" placeholder="e.g. 85" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Total fleet roadside incidents requiring a service call or tow</span></div>
+        <div class="fi"><label>% of time spare vehicle not available <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="spare_pct" class="bm" value="22" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Industry avg: 18–28%</span></div>
+        <div class="fi"><label>Rental vehicle days (maint. downtime)</label><div class="input-wrap"><input type="number" id="rental_days" placeholder="e.g. 300" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg daily rental vehicle fee ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="rental_fee" class="bm" value="185" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">School bus rental avg: $150–$225/day</span></div>
+        <div class="fi"><label>% vehicles with critical fault code <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="crit_fault" class="bm" value="12" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Accord metric · Samsara pulling fault codes in pilot</span></div>
+        <div class="fi"><label>% vehicles with any fault code <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="any_fault" class="bm" value="34" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Robert Ash: wants proactive fault routing to fleet team</span></div>
+        <div class="fi"><label>% with overdue PM item <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="pm_overdue" class="bm" value="22" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Accord metric · industry avg: 18–28%</span></div>
+        <div class="fi"><label>Wheelchair lift service calls / yr</label><div class="input-wrap"><input type="number" id="wc_calls" placeholder="e.g. 40" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Maintenance scheduling tie-in opportunity</span></div>
+        <div class="fi"><label>Battery voltage alerts / month</label><div class="input-wrap"><input type="number" id="batt_alerts" placeholder="e.g. 6" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Duane priority; alerting at &lt;11.5V / 30s</span></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-maint"></div><button class="add-btn" onclick="addRow('maint')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 5: COMPLIANCE & ADMIN -->
+  <div class="section" data-sec="admin">
+    <div class="section-head"><h2>Compliance &amp; Administrative</h2><span class="pbo-tag">PBO 8 · VG — Digitize Workflows</span><span class="section-completion" id="sc-admin"></span></div>
+    <div class="section-body">
+      <div class="g2">
+        <div class="fi"><label>Avg back office admin hourly wage ($/hr) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="admin_rate" class="bm" value="28" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Benchmark: $24–$34/hr</span></div>
+        <div class="fi"><label>Admin hrs/week on automatable tasks</label><div class="input-wrap"><input type="number" id="admin_hrs" placeholder="e.g. 12" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label># of back office admin employees</label><div class="input-wrap"><input type="number" id="admin_n" placeholder="e.g. 15" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg driver hourly wage ($/hr) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="driver_rate" class="bm" value="22" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">School bus driver avg: $18–$26/hr</span></div>
+        <div class="fi"><label>Driver hrs/week on automatable tasks</label><div class="input-wrap"><input type="number" id="driver_admin_hrs" placeholder="e.g. 2" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label># of supervisors</label><div class="input-wrap"><input type="number" id="sup_n" placeholder="e.g. 20" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Supervisor hourly rate ($/hr) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="sup_rate" class="bm" value="32" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Supervisor hrs/week on coaching + admin</label><div class="input-wrap"><input type="number" id="sup_hrs" placeholder="e.g. 15" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Weekly hrs on paper route printing</label><div class="input-wrap"><input type="number" id="route_hrs" placeholder="e.g. 10" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>DVIRs submitted per day (fleet)</label><div class="input-wrap"><input type="number" id="dvir_day" placeholder="e.g. 1,700" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>% of required DVIRs submitted today <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="dvir_pct" class="bm" value="62" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Start / end of day workflows completed (%) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="workflow_pct" class="bm" value="55" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Parent / district ETA calls / week</label><div class="input-wrap"><input type="number" id="eta_calls" placeholder="e.g. 85" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-admin"></div><button class="add-btn" onclick="addRow('admin')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 6: UTILIZATION & ASSETS -->
+  <div class="section" data-sec="util">
+    <div class="section-head"><h2>Utilization &amp; Asset Management</h2><span class="pbo-tag">PBO 6 · VG — Reduce Vehicles Required</span><span class="pbo-tag">PBO 7 · VG — Prevent Asset Theft</span><span class="section-completion" id="sc-util"></span></div>
+    <div class="section-body">
+      <div class="g2">
+        <div class="fi"><label># lost or stolen vehicles / yr</label><div class="input-wrap"><input type="number" id="stolen" placeholder="e.g. 2" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">50 locations, no yard cameras today</span></div>
+        <div class="fi"><label>Cost of new vehicle ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="new_v_cost" class="bm" value="130000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">New school bus avg: $110K–$150K</span></div>
+        <div class="fi"><label>Salvage / resale value of vehicle ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="salvage" class="bm" value="18000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg vehicle utilization (hrs/day) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="util_hrs" class="bm" value="5.2" step="0.1" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">School bus avg: 4–6 hrs/day in service</span></div>
+        <div class="fi"><label>% dormant / inactive assets <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="dormant_pct" class="bm" value="8" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Yard checks avoided / mo <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="yard_chk" class="bm" value="12" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Admin hrs saved locating assets / mo <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="asset_hrs" class="bm" value="6" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg fleet age (years) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="fleet_age" class="bm" value="8" step="0.5" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">School bus avg fleet age: 7–10 years</span></div>
+        <div class="fi"><label>Bus cycle — years kept before replacement <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="cycle_yrs" class="bm" value="12" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Industry avg: 10–15 yrs; Samsara maint. data can extend useful life</span></div>
+        <div class="fi"><label>Buses replaced per year</label><div class="input-wrap"><input type="number" id="buses_replaced" placeholder="e.g. 85" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-util"></div><button class="add-btn" onclick="addRow('util')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 7: DISTRICT COMPETITIVENESS -->
+  <div class="section" data-sec="district">
+    <div class="section-head"><h2>District Competitiveness &amp; Contract Strategy</h2><span class="pbo-tag">How Samsara helps Dean win and retain contracts</span><span class="section-completion" id="sc-district"></span></div>
+    <div class="section-body">
+      <div class="g2">
+        <div class="fi"><label>Total school districts served</label><div class="input-wrap"><input type="number" id="districts_total" placeholder="e.g. 40" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Avg contract length with districts (years) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="contract_len" class="bm" value="5" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Industry avg: 3–7 year RFP cycles</span></div>
+        <div class="fi"><label>Contracts up for renewal in next 2 years</label><div class="input-wrap"><input type="number" id="contracts_renewing" placeholder="e.g. 8" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Do districts require technology specs in RFPs?</label><div class="input-wrap"><select id="rfp_tech" onchange="markFilled(this)"><option value="sometimes" selected>Sometimes — becoming more common</option><option value="yes">Yes — routinely required</option><option value="no">No — not yet required</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Has Dean lost a contract in the last 3 years?</label><div class="input-wrap"><select id="lost_contract" onchange="markFilled(this)"><option value="unknown" selected>Unknown</option><option value="yes">Yes</option><option value="no">No</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Primary reason contracts are lost</label><div class="input-wrap"><select id="loss_reason" onchange="markFilled(this)"><option value="price" selected>Price / underbid by competitor</option><option value="safety">Safety record concerns</option><option value="tech">Technology gap vs. competitor</option><option value="service">Service quality issues</option><option value="other">Other</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>District-facing reporting / visibility today?</label><div class="input-wrap"><select id="district_reporting" onchange="markFilled(this)"><option value="no" selected>No — districts have no visibility portal</option><option value="manual">Manual / ad hoc reports only</option><option value="yes">Yes — automated reporting in place</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Parent ETA / rider app offered to districts?</label><div class="input-wrap"><select id="parent_app" onchange="markFilled(this)"><option value="no" selected>No — couldn't find accurate enough option</option><option value="partial">Partial — district managed</option><option value="yes">Yes — Dean managed</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Stop arm program — revenue share with districts?</label><div class="input-wrap"><select id="stop_arm_prog" onchange="markFilled(this)"><option value="exploring" selected>Exploring — GRPS conversation active</option><option value="active">Active program in place</option><option value="no">Not pursuing</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Sustainability / EV commitment to districts?</label><div class="input-wrap"><select id="ev_commit" onchange="markFilled(this)"><option value="informal" selected>Informal — 50 EVs deployed, no formal target</option><option value="formal">Formal EV / sustainability targets in place</option><option value="none">None</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Versatrans RP locations still on eLink</label><div class="input-wrap"><input type="number" id="versatrans_locs" placeholder="e.g. 35" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Mid-migration to Traversa; Samsara eLink + API both active</span></div>
+        <div class="fi"><label>Driver app / tablet deployed today?</label><div class="input-wrap"><select id="tablet_deployed" onchange="markFilled(this)"><option value="no" selected>No — paper routes; tablet scoped for future</option><option value="partial">Partial — some locations</option><option value="yes">Yes — full deployment</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-district"></div><button class="add-btn" onclick="addRow('district')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 8: EXISTING TECHNOLOGY -->
+  <div class="section" data-sec="tech">
+    <div class="section-head"><h2>Existing Technology Costs</h2><span class="pbo-tag">PBO 9 · VG — Consolidate TCO</span><span class="section-completion" id="sc-tech"></span></div>
+    <div class="section-body">
+      <div class="g2">
+        <div class="fi"><label>Cost of current vehicle Wi-Fi / hotspot ($)</label><div class="input-wrap"><input type="number" id="wifi_cost" placeholder="e.g. 180,000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Cost of current telematics + routing tech ($)</label><div class="input-wrap"><input type="number" id="telem_cost" placeholder="e.g. 850,000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Zonar + Traversa / Tyler Technologies</span></div>
+        <div class="fi"><label>Cost of current fleet safety technology ($)</label><div class="input-wrap"><input type="number" id="safety_tech_cost" placeholder="e.g. 220,000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Child Check Mate + any other safety tools</span></div>
+        <div class="fi"><label>Telematics cost per vehicle / yr ($)</label><div class="input-wrap"><input type="number" id="telem_v" placeholder="e.g. 600" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label># fleet technology providers today</label><div class="input-wrap"><input type="number" id="tech_vendors" placeholder="e.g. 4" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Zonar + Traversa + Child Check Mate + others</span></div>
+        <div class="fi"><label>Total cost of ownership — current stack ($)</label><div class="input-wrap"><input type="number" id="tco_cur" placeholder="e.g. 1,800,000" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Routing system</label><div class="input-wrap"><select id="routing" onchange="markFilled(this)"><option value="traversa" selected>Tyler Technologies / Traversa</option><option value="other">Other</option><option value="manual">Manual</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>Child check system</label><div class="input-wrap"><select id="ccs" onchange="markFilled(this)"><option value="wand" selected>Wand-based manual (Child Check Mate)</option><option value="digital">Digital / automated</option><option value="none">None</option></select><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-tech"></div><button class="add-btn" onclick="addRow('tech')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+  <!-- 9: DRIVER TURNOVER -->
+  <div class="section" data-sec="turnover">
+    <div class="section-head"><h2>Driver Turnover</h2><span class="pbo-tag">PBO 2 · Dashcam — Improve Org Safety + Retention</span><span class="section-completion" id="sc-turnover"></span></div>
+    <div class="section-body">
+      <div class="g3">
+        <div class="fi"><label># of drivers</label><div class="input-wrap"><input type="number" id="driver_n" value="1800" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div></div>
+        <div class="fi"><label>% annual turnover <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="turnover" class="bm" value="28" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Industry avg: 25–35%</span></div>
+        <div class="fi"><label>Cost of hiring new driver ($) <span class="bb">benchmark</span></label><div class="input-wrap"><input type="number" id="recruit_cost" class="bm" value="4500" oninput="markFilled(this)"><span class="check-icon"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg></span></div><span class="hint">Recruiting, drug test, background, training</span></div>
+      </div>
+      <div class="add-row-area"><div class="custom-rows" id="cr-turnover"></div><button class="add-btn" onclick="addRow('turnover')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add field</button></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Copied — paste into Google Sheets</span>
+</div>
+
+<script>
+// ── SECTION / CUSTOM DATA ────────────────────────────────────────────────
+const SECS = ['fleet','safety','fuel','maint','admin','util','district','tech','turnover'];
+const customData = {};
+SECS.forEach(s => customData[s] = []);
+
+// ── FLEET CALC ───────────────────────────────────────────────────────────
+function fN(n){ if(isNaN(n)||n===null)return'—'; return Math.round(n).toLocaleString(); }
+function gV(id,fb){ const el=document.getElementById(id); if(!el)return fb; const v=parseFloat(el.value); return isNaN(v)?fb:v; }
+function gS(id){ const el=document.getElementById(id); return el?el.value:''; }
+
+function rc(){
+  const tv=gV('tv',1700), sv=gV('sv',850), evv=gV('ev',50), vans=gV('vans',0), mp=gV('mpy',15000);
+  document.getElementById('s_total').textContent = fN(tv);
+  document.getElementById('s_sped').textContent  = fN(sv);
+  document.getElementById('s_std').textContent   = fN(Math.max(0, tv - sv - evv - (vans||0)));
+  document.getElementById('s_vans').textContent  = vans > 0 ? fN(vans) : '—';
+  document.getElementById('s_ev').textContent    = fN(evv);
+  const m = tv * mp;
+  document.getElementById('s_miles').textContent = m >= 1e6 ? (m/1e6).toFixed(1)+'M' : fN(m);
+}
+
+// ── CHECKMARK + PROGRESS ─────────────────────────────────────────────────
+// Track which IDs have been explicitly touched by the user
+const touched = new Set();
+
+// Default values for benchmark fields (these don't count as "filled" until changed)
+const DEFAULTS = {
+  tv:'1700', sv:'850', ev:'50', locs:'50', drvrs:'1800', scope_v:'19', mpy:'15000',
+  acc_rate:'2', acc_claims:'22000', acc_disposal:'8000', acc_wc:'4500', acc_lit:'9000',
+  oos_days:'12', rev_day:'420', mob_k:'3.2', spd_k:'2.1', fol_k:'4.5', saf_k:'14.6',
+  belt_k:'1.8', dscore:'72', at_fault_pct:'60', footage_time:'6', exon_cost:'28000',
+  ins_v:'1800', fuel_gal:'3.80', fuel_v:'7600', mpg:'7.5', idle_pct:'18', idle_ev:'8',
+  maint_v:'8500', maint_down:'4.5', spare_pct:'22', rental_fee:'185', crit_fault:'12',
+  any_fault:'34', pm_overdue:'22', admin_rate:'28', driver_rate:'22', sup_rate:'32',
+  dvir_pct:'62', workflow_pct:'55', new_v_cost:'130000', salvage:'18000', util_hrs:'5.2',
+  dormant_pct:'8', yard_chk:'12', asset_hrs:'6', fleet_age:'8', cycle_yrs:'12',
+  contract_len:'5', driver_n:'1800', turnover:'28', recruit_cost:'4500',
+  ins_carrier:'National Interstate'
+};
+
+function markFilled(el) {
+  const id = el.id;
+  const val = el.value.trim();
+
+  // For selects, mark as touched when user picks anything
+  // For inputs, mark as touched if value is non-empty and differs from default
+  let isFilled = false;
+  if (el.tagName === 'SELECT') {
+    isFilled = true; // any selection counts
+  } else {
+    isFilled = val !== '' && val !== (DEFAULTS[id] || '');
+  }
+
+  if (isFilled) {
+    touched.add(id);
+    el.classList.add('filled');
+  } else {
+    touched.delete(id);
+    el.classList.remove('filled');
+  }
+  updateProgress();
+  updateSectionCounters();
+}
+
+// Count ALL input/select elements in the form (excluding custom row inputs)
+function getAllFormEls() {
+  return Array.from(document.querySelectorAll('.fi .input-wrap input, .fi .input-wrap select'))
+    .filter(el => el.id && !el.closest('.custom-rows'));
+}
+
+function updateProgress() {
+  const all = getAllFormEls();
+  const filled = all.filter(el => el.classList.contains('filled')).length;
+  const total = all.length;
+  const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-count').textContent = filled + ' / ' + total;
+}
+
+function updateSectionCounters() {
+  document.querySelectorAll('.section').forEach(sec => {
+    const name = sec.dataset.sec;
+    if (!name) return;
+    const els = Array.from(sec.querySelectorAll('.fi .input-wrap input, .fi .input-wrap select'))
+      .filter(el => el.id && !el.closest('.custom-rows'));
+    const filled = els.filter(el => el.classList.contains('filled')).length;
+    const el = document.getElementById('sc-' + name);
+    if (el) {
+      if (filled === 0) {
+        el.textContent = '';
+      } else if (filled === els.length) {
+        el.textContent = '✓ Complete';
+        el.style.color = '#7ECFA0';
+      } else {
+        el.textContent = filled + ' / ' + els.length + ' filled';
+        el.style.color = 'rgba(255,255,255,.55)';
+      }
+    }
+  });
+}
+
+// ── ADD / REMOVE CUSTOM ROWS ─────────────────────────────────────────────
+function addRow(sec) {
+  const container = document.getElementById('cr-' + sec);
+  const uid = Date.now() + '_' + Math.random().toString(36).slice(2,6);
+  customData[sec].push({ uid, label:'', value:'' });
+  const row = document.createElement('div');
+  row.className = 'custom-row';
+  row.dataset.uid = uid;
+  row.innerHTML =
+    `<input type="text" placeholder="Field name" oninput="upd('${sec}','${uid}','label',this.value)">` +
+    `<input type="text" placeholder="Value" oninput="upd('${sec}','${uid}','value',this.value)">` +
+    `<button class="del-btn" onclick="delRow('${sec}','${uid}',this)" title="Remove">&times;</button>`;
+  container.appendChild(row);
+  row.querySelectorAll('input').forEach(i => i.addEventListener('input', scheduleSave));
+  row.querySelector('input').focus();
+  scheduleSave();
+}
+
+function upd(sec, uid, field, val) {
+  const item = customData[sec].find(x => x && x.uid === uid);
+  if (item) item[field] = val;
+}
+
+function delRow(sec, uid, btn) {
+  const idx = customData[sec].findIndex(x => x && x.uid === uid);
+  if (idx > -1) customData[sec].splice(idx, 1);
+  btn.closest('.custom-row').remove();
+  scheduleSave();
+}
+
+// ── EMAIL MY ANSWERS ─────────────────────────────────────────────────────
+function sendEmail() {
+  const to = 'bthiel-cygan@samsara.com'; // ← update to actual rep email
+  const subject = encodeURIComponent('Dean Transportation — Samsara ROI Intake Form');
+
+  const lines = [];
+  lines.push('Hi,');
+  lines.push('');
+  lines.push('Please find my completed ROI intake form answers below.');
+  lines.push('');
+  lines.push('=' .repeat(60));
+  lines.push('DEAN TRANSPORTATION — SAMSARA ROI INTAKE');
+  lines.push('Completed: ' + new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}));
+  lines.push('='.repeat(60));
+  lines.push('');
+
+  const sections = [
+    { key:'fleet',    label:'FLEET OVERVIEW',
+      fields:[
+        ['Total vehicles (buses)',gV('tv',1700)],['Special ed buses',gV('sv',850)],
+        ['Vans',gV('vans','')||'Not provided'],['EV buses',gV('ev',50)],
+        ['Locations / yards',gV('locs',50)],['Drivers (FTE)',gV('drvrs',1800)],
+        ['Vehicles in project scope',gV('scope_v',19)],
+        ['Annual miles per vehicle',gV('mpy',15000)+' (benchmark)']
+      ]
+    },
+    { key:'safety',   label:'ACCIDENT & SAFETY COSTS',
+      fields:[
+        ['# accidents per year',gV('acc_yr','')||'Not provided'],
+        ['Accident rate (%)',gV('acc_rate',2)+' (benchmark)'],
+        ['Direct accident cost — auto claims ($)',gV('acc_claims',22000)],
+        ['Asset disposal / acquisition cost per accident ($)',gV('acc_disposal',8000)],
+        ['Workers comp per accident ($)',gV('acc_wc',4500)],
+        ['Litigation fees per accident ($)',gV('acc_lit',9000)],
+        ['Other direct accident costs ($)',gV('acc_other','')||'Not provided'],
+        ['Avg vehicle out-of-service days per accident',gV('oos_days',12)],
+        ['Avg vehicle revenue per day ($)',gV('rev_day',420)],
+        ['Rental vehicle days (accident downtime)',gV('acc_rental','')||'Not provided'],
+        ['Mobile usage events / 1,000 mi',gV('mob_k',3.2)],
+        ['Severe speeding events / 1,000 mi',gV('spd_k',2.1)],
+        ['Following distance events / 1,000 mi',gV('fol_k',4.5)],
+        ['Safety events / 1,000 mi',gV('saf_k',14.6)],
+        ['No seat belt events / 1,000 mi',gV('belt_k',1.8)],
+        ['Avg driver safety score (baseline)',gV('dscore',72)],
+        ['Stop arm violations / year',gV('stop_arm','')||'Not provided'],
+        ['Rolling stop violations / year',gV('roll_stop','')||'Not provided'],
+        ['Missed child check incidents / year',gV('child_chk','')||'Not provided'],
+        ['% at-fault incidents today',gV('at_fault_pct',60)],
+        ['Footage retrieval time today (hrs)',gV('footage_time',6)],
+        ['Avg cost of not-at-fault claim w/o footage ($)',gV('exon_cost',28000)],
+        ['Annual insurance premium ($)',gV('ins_tot','')||'Not provided'],
+        ['Insurance cost per vehicle/yr ($)',gV('ins_v',1800)],
+        ['Years until insurance renewal',gV('ins_renew','')||'Not provided'],
+        ['Insurance carrier',gS('ins_carrier')]
+      ]
+    },
+    { key:'fuel',     label:'FUEL',
+      fields:[
+        ['Annual fuel consumption (gal)',gV('fuel_gal_total','')||'Not provided'],
+        ['Avg cost of fuel ($/gal)',gV('fuel_gal',3.80)],
+        ['Annual fuel cost per vehicle ($)',gV('fuel_v',7600)],
+        ['Fleet MPG — diesel',gV('mpg',7.5)],
+        ['% time spent idling',gV('idle_pct',18)],
+        ['Long idle events / vehicle / mo',gV('idle_ev',8)],
+        ['% fleet eligible for EV transition',gV('ev_elig','')||'Not provided']
+      ]
+    },
+    { key:'maint',    label:'MAINTENANCE',
+      fields:[
+        ['Annual fleet maintenance cost ($)',gV('maint_total','')||'Not provided'],
+        ['Avg maintenance cost per vehicle/yr ($)',gV('maint_v',8500)],
+        ['Avg maintenance downtime per vehicle (days/yr)',gV('maint_down',4.5)],
+        ['Roadside breakdowns per year',gV('roadside_bkdn','')||'Not provided'],
+        ['% of time spare vehicle not available',gV('spare_pct',22)],
+        ['Rental vehicle days (maintenance downtime)',gV('rental_days','')||'Not provided'],
+        ['Avg daily rental vehicle fee ($)',gV('rental_fee',185)],
+        ['% vehicles with critical fault code',gV('crit_fault',12)],
+        ['% vehicles with any fault code',gV('any_fault',34)],
+        ['% with overdue PM item',gV('pm_overdue',22)],
+        ['Wheelchair lift service calls / yr',gV('wc_calls','')||'Not provided'],
+        ['Battery voltage alerts / month',gV('batt_alerts','')||'Not provided']
+      ]
+    },
+    { key:'admin',    label:'COMPLIANCE & ADMINISTRATIVE',
+      fields:[
+        ['Avg back office admin hourly wage ($/hr)',gV('admin_rate',28)],
+        ['Admin hrs/week on automatable tasks',gV('admin_hrs','')||'Not provided'],
+        ['# of back office admin employees',gV('admin_n','')||'Not provided'],
+        ['Avg driver hourly wage ($/hr)',gV('driver_rate',22)],
+        ['Driver hrs/week on automatable tasks',gV('driver_admin_hrs','')||'Not provided'],
+        ['# of supervisors',gV('sup_n','')||'Not provided'],
+        ['Supervisor hourly rate ($/hr)',gV('sup_rate',32)],
+        ['Supervisor hrs/week on coaching + admin',gV('sup_hrs','')||'Not provided'],
+        ['Weekly hrs on paper route printing',gV('route_hrs','')||'Not provided'],
+        ['DVIRs submitted per day (fleet)',gV('dvir_day','')||'Not provided'],
+        ['% of required DVIRs submitted today',gV('dvir_pct',62)],
+        ['Start / end of day workflows completed (%)',gV('workflow_pct',55)],
+        ['Parent / district ETA calls / week',gV('eta_calls','')||'Not provided']
+      ]
+    },
+    { key:'util',     label:'UTILIZATION & ASSET MANAGEMENT',
+      fields:[
+        ['# lost or stolen vehicles / yr',gV('stolen','')||'Not provided'],
+        ['Cost of new vehicle ($)',gV('new_v_cost',130000)],
+        ['Salvage / resale value of vehicle ($)',gV('salvage',18000)],
+        ['Avg vehicle utilization (hrs/day)',gV('util_hrs',5.2)],
+        ['% dormant / inactive assets',gV('dormant_pct',8)],
+        ['Yard checks avoided / mo',gV('yard_chk',12)],
+        ['Admin hrs saved locating assets / mo',gV('asset_hrs',6)],
+        ['Avg fleet age (years)',gV('fleet_age',8)],
+        ['Bus cycle — years kept before replacement',gV('cycle_yrs',12)],
+        ['Buses replaced per year',gV('buses_replaced','')||'Not provided']
+      ]
+    },
+    { key:'district', label:'DISTRICT COMPETITIVENESS & CONTRACT STRATEGY',
+      fields:[
+        ['Total school districts served',gV('districts_total','')||'Not provided'],
+        ['Avg contract length with districts (years)',gV('contract_len',5)],
+        ['Contracts up for renewal in next 2 years',gV('contracts_renewing','')||'Not provided'],
+        ['Do districts require technology specs in RFPs?',gS('rfp_tech')],
+        ['Has Dean lost a contract in the last 3 years?',gS('lost_contract')],
+        ['Primary reason contracts are lost',gS('loss_reason')],
+        ['District-facing reporting / visibility today?',gS('district_reporting')],
+        ['Parent ETA / rider app offered to districts?',gS('parent_app')],
+        ['Stop arm program — revenue share with districts?',gS('stop_arm_prog')],
+        ['Sustainability / EV commitment to districts?',gS('ev_commit')],
+        ['Versatrans RP locations still on eLink',gV('versatrans_locs','')||'Not provided'],
+        ['Driver app / tablet deployed today?',gS('tablet_deployed')]
+      ]
+    },
+    { key:'tech',     label:'EXISTING TECHNOLOGY COSTS',
+      fields:[
+        ['Cost of current vehicle Wi-Fi / hotspot ($)',gV('wifi_cost','')||'Not provided'],
+        ['Cost of current telematics + routing tech ($)',gV('telem_cost','')||'Not provided'],
+        ['Cost of current fleet safety technology ($)',gV('safety_tech_cost','')||'Not provided'],
+        ['Telematics cost per vehicle / yr ($)',gV('telem_v','')||'Not provided'],
+        ['# fleet technology providers today',gV('tech_vendors','')||'Not provided'],
+        ['Total cost of ownership — current stack ($)',gV('tco_cur','')||'Not provided'],
+        ['Routing system',gS('routing')],['Child check system',gS('ccs')]
+      ]
+    },
+    { key:'turnover', label:'DRIVER TURNOVER',
+      fields:[
+        ['# of drivers',gV('driver_n',1800)],
+        ['% annual turnover',gV('turnover',28)],
+        ['Cost of hiring new driver ($)',gV('recruit_cost',4500)]
+      ]
+    }
+  ];
+
+  sections.forEach(sec => {
+    lines.push(sec.label);
+    lines.push('-'.repeat(sec.label.length));
+    sec.fields.forEach(([label, val]) => {
+      lines.push(`  ${label}: ${val}`);
+    });
+    // Custom rows
+    customData[sec.key].forEach(item => {
+      if (item && (item.label || item.value))
+        lines.push(`  ${item.label||'(custom field)'}: ${item.value||'Not provided'}`);
+    });
+    lines.push('');
+  });
+
+  lines.push('='.repeat(60));
+  lines.push('Submitted via Samsara ROI Intake Form');
+
+  const body = encodeURIComponent(lines.join('\n'));
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+
+  // Show toast
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = 'Opening your email client...';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── EXPORT TO SHEETS (TSV) ───────────────────────────────────────────────
+async function exportCSV() {
+  const rows = [
+    ['Dean Transportation — ROI Intake', '', '', ''],
+    ['Exported', '', new Date().toLocaleDateString(), ''],
+    ['', '', '', ''],
+    ['SECTION', 'FIELD', "DEAN'S VALUE", 'BENCHMARK / NOTES'],
+    ['', '', '', ''],
+    ['FLEET OVERVIEW','Total vehicles (buses)',gV('tv',1700),''],
+    ['','Special ed buses',gV('sv',850),'Tone-only in-cab alerts'],
+    ['','Vans',gV('vans','')||'','Para-transit / support vans'],
+    ['','EV buses',gV('ev',50),'Short routes'],
+    ['','Locations / yards',gV('locs',50),'No yard cameras at any site'],
+    ['','Drivers (FTE)',gV('drvrs',1800),''],
+    ['','Vehicles in project scope',gV('scope_v',19),'Grand Rapids pilot'],
+    ['','Annual miles per vehicle',gV('mpy',15000),'BENCHMARK: 12,000–18,000 mi/yr'],
+    ['','Total annual miles (calculated)',gV('tv',1700)*gV('mpy',15000),'Calculated'],
+  ];
+  appendCustom(rows,'fleet','');
+  rows.push(['','','',''],
+    ['ACCIDENT & SAFETY','# accidents per year',gV('acc_yr','')||'','Industry avg: ~2 per 100 vehicles'],
+    ['','Accident rate (%)',gV('acc_rate',2),'BENCHMARK'],
+    ['','Direct accident cost — auto claims ($)',gV('acc_claims',22000),'BENCHMARK'],
+    ['','Asset disposal / acquisition cost per accident ($)',gV('acc_disposal',8000),'BENCHMARK'],
+    ['','Workers comp per accident ($)',gV('acc_wc',4500),'BENCHMARK'],
+    ['','Litigation fees per accident ($)',gV('acc_lit',9000),'BENCHMARK'],
+    ['','Other direct accident costs ($)',gV('acc_other','')||'',''],
+    ['','Avg vehicle out-of-service days per accident',gV('oos_days',12),'BENCHMARK: 8–16 days'],
+    ['','Avg vehicle revenue per day ($)',gV('rev_day',420),'BENCHMARK'],
+    ['','Rental vehicle days (accident downtime)',gV('acc_rental','')||'',''],
+    ['','Mobile usage events / 1,000 mi',gV('mob_k',3.2),'BENCHMARK · Accord metric'],
+    ['','Severe speeding events / 1,000 mi (15+ mph)',gV('spd_k',2.1),'BENCHMARK · Accord metric'],
+    ['','Following distance events / 1,000 mi',gV('fol_k',4.5),'BENCHMARK · Accord metric'],
+    ['','Safety events / 1,000 mi',gV('saf_k',14.6),'BENCHMARK · Accord metric'],
+    ['','No seat belt events / 1,000 mi',gV('belt_k',1.8),'BENCHMARK · Accord metric'],
+    ['','Avg driver safety score (baseline)',gV('dscore',72),'BENCHMARK: 0–100'],
+    ['','Stop arm violations / year',gV('stop_arm','')||'','District kickback program interest'],
+    ['','Rolling stop violations / year',gV('roll_stop','')||'','5 MPH max per SOP'],
+    ['','Missed child check incidents / year',gV('child_chk','')||'','Manual wand scan today'],
+    ['','% at-fault incidents today',gV('at_fault_pct',60),'BENCHMARK · Accord metric'],
+    ['','Footage retrieval time today (hrs)',gV('footage_time',6),'BENCHMARK · manual from Zonar'],
+    ['','Avg cost of not-at-fault claim without footage ($)',gV('exon_cost',28000),'BENCHMARK'],
+    ['','Annual insurance premium ($)',gV('ins_tot','')||'','National Interstate'],
+    ['','Insurance cost per vehicle/yr ($)',gV('ins_v',1800),'BENCHMARK: $1,500–$2,200'],
+    ['','Years until insurance renewal',gV('ins_renew','')||'',''],
+    ['','Insurance carrier',gS('ins_carrier'),''],
+  );
+  appendCustom(rows,'safety','');
+  rows.push(['','','',''],
+    ['FUEL','Annual fuel consumption (gal)',gV('fuel_gal_total','')||'',''],
+    ['','Avg cost of fuel ($/gal)',gV('fuel_gal',3.80),'BENCHMARK'],
+    ['','Annual fuel cost per vehicle ($)',gV('fuel_v',7600),'BENCHMARK: $6,500–$8,500'],
+    ['','Fleet MPG — diesel',gV('mpg',7.5),'BENCHMARK: 6–9 MPG'],
+    ['','% time spent idling',gV('idle_pct',18),'BENCHMARK: 15–22%'],
+    ['','Long idle events / vehicle / mo (15+ min)',gV('idle_ev',8),'BENCHMARK'],
+    ['','% fleet eligible for EV transition',gV('ev_elig','')||'','50 EVs already deployed'],
+  );
+  appendCustom(rows,'fuel','');
+  rows.push(['','','',''],
+    ['MAINTENANCE','Annual fleet maintenance cost ($)',gV('maint_total','')||'',''],
+    ['','Avg maintenance cost per vehicle/yr ($)',gV('maint_v',8500),'BENCHMARK: $7,000–$10,000'],
+    ['','Avg maintenance downtime per vehicle (days/yr)',gV('maint_down',4.5),'BENCHMARK: 3–6 days'],
+    ['','Roadside breakdowns per year',gV('roadside_bkdn','')||'','Total fleet roadside incidents'],
+    ['','% of time spare vehicle not available',gV('spare_pct',22),'BENCHMARK: 18–28%'],
+    ['','Rental vehicle days (maintenance downtime)',gV('rental_days','')||'',''],
+    ['','Avg daily rental vehicle fee ($)',gV('rental_fee',185),'BENCHMARK: $150–$225/day'],
+    ['','% vehicles with critical fault code',gV('crit_fault',12),'BENCHMARK'],
+    ['','% vehicles with any fault code',gV('any_fault',34),'BENCHMARK'],
+    ['','% with overdue PM item',gV('pm_overdue',22),'BENCHMARK: 18–28%'],
+    ['','Wheelchair lift service calls / yr',gV('wc_calls','')||'',''],
+    ['','Battery voltage alerts / month',gV('batt_alerts','')||'','<11.5V / 30s threshold'],
+  );
+  appendCustom(rows,'maint','');
+  rows.push(['','','',''],
+    ['COMPLIANCE & ADMIN','Avg back office admin hourly wage ($/hr)',gV('admin_rate',28),'BENCHMARK: $24–$34/hr'],
+    ['','Admin hrs/week on automatable tasks',gV('admin_hrs','')||'',''],
+    ['','# of back office admin employees',gV('admin_n','')||'',''],
+    ['','Avg driver hourly wage ($/hr)',gV('driver_rate',22),'BENCHMARK: $18–$26/hr'],
+    ['','Driver hrs/week on automatable tasks',gV('driver_admin_hrs','')||'',''],
+    ['','# of supervisors',gV('sup_n','')||'',''],
+    ['','Supervisor hourly rate ($/hr)',gV('sup_rate',32),'BENCHMARK'],
+    ['','Supervisor hrs/week on coaching + admin',gV('sup_hrs','')||'',''],
+    ['','Weekly hrs on paper route printing',gV('route_hrs','')||'',''],
+    ['','DVIRs submitted per day (fleet)',gV('dvir_day','')||'',''],
+    ['','% of required DVIRs submitted today',gV('dvir_pct',62),'BENCHMARK'],
+    ['','Start / end of day workflows completed (%)',gV('workflow_pct',55),'BENCHMARK'],
+    ['','Parent / district ETA calls / week',gV('eta_calls','')||'',''],
+  );
+  appendCustom(rows,'admin','');
+  rows.push(['','','',''],
+    ['UTILIZATION & ASSETS','# lost or stolen vehicles / yr',gV('stolen','')||'','50 locations; no yard cameras'],
+    ['','Cost of new vehicle ($)',gV('new_v_cost',130000),'BENCHMARK: $110K–$150K'],
+    ['','Salvage / resale value of vehicle ($)',gV('salvage',18000),'BENCHMARK'],
+    ['','Avg vehicle utilization (hrs/day)',gV('util_hrs',5.2),'BENCHMARK: 4–6 hrs'],
+    ['','% dormant / inactive assets',gV('dormant_pct',8),'BENCHMARK: 6–12%'],
+    ['','Yard checks avoided / mo',gV('yard_chk',12),'BENCHMARK'],
+    ['','Admin hrs saved locating assets / mo',gV('asset_hrs',6),'BENCHMARK'],
+    ['','Avg fleet age (years)',gV('fleet_age',8),'BENCHMARK: 7–10 years'],
+    ['','Bus cycle — years kept before replacement',gV('cycle_yrs',12),'BENCHMARK: 10–15 yrs'],
+    ['','Buses replaced per year',gV('buses_replaced','')||'',''],
+  );
+  appendCustom(rows,'util','');
+  rows.push(['','','',''],
+    ['DISTRICT COMPETITIVENESS','Total school districts served',gV('districts_total','')||'',''],
+    ['','Avg contract length with districts (years)',gV('contract_len',5),'BENCHMARK: 3–7 yr RFP cycles'],
+    ['','Contracts up for renewal in next 2 years',gV('contracts_renewing','')||'',''],
+    ['','Do districts require technology specs in RFPs?',gS('rfp_tech'),''],
+    ['','Has Dean lost a contract in the last 3 years?',gS('lost_contract'),''],
+    ['','Primary reason contracts are lost',gS('loss_reason'),''],
+    ['','District-facing reporting / visibility today?',gS('district_reporting'),''],
+    ['','Parent ETA / rider app offered to districts?',gS('parent_app'),''],
+    ['','Stop arm program — revenue share with districts?',gS('stop_arm_prog'),'GRPS conversation active'],
+    ['','Sustainability / EV commitment to districts?',gS('ev_commit'),'50 EVs deployed'],
+    ['','Versatrans RP locations still on eLink',gV('versatrans_locs','')||'','Mid-migration to Traversa'],
+    ['','Driver app / tablet deployed today?',gS('tablet_deployed'),'Scoped for future'],
+  );
+  appendCustom(rows,'district','');
+  rows.push(['','','',''],
+    ['EXISTING TECHNOLOGY','Cost of current vehicle Wi-Fi / hotspot ($)',gV('wifi_cost','')||'',''],
+    ['','Cost of current telematics + routing tech ($)',gV('telem_cost','')||'','Zonar + Traversa'],
+    ['','Cost of current fleet safety technology ($)',gV('safety_tech_cost','')||'','Child Check Mate + others'],
+    ['','Telematics cost per vehicle / yr ($)',gV('telem_v','')||'',''],
+    ['','# fleet technology providers today',gV('tech_vendors','')||'',''],
+    ['','Total cost of ownership — current stack ($)',gV('tco_cur','')||'',''],
+    ['','Routing system',gS('routing'),''],
+    ['','Child check system',gS('ccs'),''],
+  );
+  appendCustom(rows,'tech','');
+  rows.push(['','','',''],
+    ['DRIVER TURNOVER','# of drivers',gV('driver_n',1800),''],
+    ['','% annual turnover',gV('turnover',28),'BENCHMARK: 25–35%'],
+    ['','Cost of hiring new driver ($)',gV('recruit_cost',4500),'BENCHMARK: $3,500–$6,000'],
+  );
+  appendCustom(rows,'turnover','');
+
+  const tsv = rows.map(r =>
+    r.map(c => String(c===null||c===undefined?'':c).replace(/\t/g,' ')).join('\t')
+  ).join('\n');
+
+  try {
+    const blob = new Blob([tsv], {type:'text/plain'});
+    const item = new ClipboardItem({'text/plain':blob});
+    await navigator.clipboard.write([item]);
+  } catch(e) {
+    try { await navigator.clipboard.writeText(tsv); } catch(e2) {
+      const a = document.createElement('a');
+      a.href = 'data:text/tab-separated-values;charset=utf-8,' + encodeURIComponent(tsv);
+      a.download = 'Dean_Transportation_ROI_Intake.tsv';
+      a.click();
+      return;
+    }
+  }
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = 'Copied — open Sheets, click A1, paste (⌘V)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function appendCustom(rows, sec, label) {
+  customData[sec].forEach(item => {
+    if (item && (item.label || item.value))
+      rows.push(['', item.label||'(unlabeled)', item.value||'', 'Custom field']);
+  });
+}
+
+// ── LOCALSTORAGE SAVE / LOAD ─────────────────────────────────────────────
+const LS_KEY = 'samsara_dean_roi_v1';
+let saveTimer = null;
+
+function collectState() {
+  const state = { fields:{}, custom:{}, ts: Date.now() };
+  // All named form fields
+  document.querySelectorAll('.fi .input-wrap input[id], .fi .input-wrap select[id]').forEach(el => {
+    state.fields[el.id] = el.value;
+  });
+  // Custom rows
+  Object.keys(customData).forEach(sec => {
+    state.custom[sec] = customData[sec].filter(Boolean).map(r => ({label:r.label,value:r.value}));
+  });
+  return state;
+}
+
+function applyState(state) {
+  if (!state) return;
+  // Restore named fields
+  Object.entries(state.fields || {}).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = val;
+      // Mark filled if value differs from default
+      if (el.tagName === 'SELECT') {
+        if (val) { el.classList.add('filled'); touched.add(id); }
+      } else {
+        const def = DEFAULTS[id] || '';
+        if (val !== '' && val !== def) { el.classList.add('filled'); touched.add(id); }
+      }
+    }
+  });
+  // Restore custom rows
+  Object.entries(state.custom || {}).forEach(([sec, rows]) => {
+    rows.forEach(row => {
+      const container = document.getElementById('cr-' + sec);
+      if (!container) return;
+      const uid = Date.now() + '_' + Math.random().toString(36).slice(2,6);
+      customData[sec].push({ uid, label: row.label, value: row.value });
+      const div = document.createElement('div');
+      div.className = 'custom-row';
+      div.dataset.uid = uid;
+      div.innerHTML =
+        `<input type="text" placeholder="Field name" value="${(row.label||'').replace(/"/g,'&quot;')}" oninput="upd('${sec}','${uid}','label',this.value)">` +
+        `<input type="text" placeholder="Value" value="${(row.value||'').replace(/"/g,'&quot;')}" oninput="upd('${sec}','${uid}','value',this.value)">` +
+        `<button class="del-btn" onclick="delRow('${sec}','${uid}',this)" title="Remove">&times;</button>`;
+      container.appendChild(div);
+    });
+  });
+}
+
+function persistSave() {
+  try {
+    const state = collectState();
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    // Update timestamp label
+    const now = new Date();
+    const ts = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    document.getElementById('save-ts').textContent = 'Saved ' + ts;
+    // Pulse dot
+    const dot = document.getElementById('save-dot');
+    dot.classList.remove('pulse');
+    void dot.offsetWidth; // reflow to restart animation
+    dot.classList.add('pulse');
+  } catch(e) {
+    // localStorage unavailable (iframe sandbox etc) — fail silently
+  }
+}
+
+function scheduleSave() {
+  // Debounce: save 800ms after last keystroke
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(persistSave, 800);
+}
+
+function clearSaved() {
+  if (!confirm('Clear all saved progress? This cannot be undone.')) return;
+  try { localStorage.removeItem(LS_KEY); } catch(e){}
+  location.reload();
+}
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return false;
+    const state = JSON.parse(raw);
+    applyState(state);
+    if (state.ts) {
+      const d = new Date(state.ts);
+      const label = d.toLocaleDateString([], {month:'short',day:'numeric'}) + ' ' +
+                    d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+      document.getElementById('save-ts').textContent = 'Restored ' + label;
+    }
+    return true;
+  } catch(e) { return false; }
+}
+
+// Attach scheduleSave to every existing form input/select
+function attachAutoSave() {
+  document.querySelectorAll('.fi .input-wrap input, .fi .input-wrap select').forEach(el => {
+    el.addEventListener('input', scheduleSave);
+    el.addEventListener('change', scheduleSave);
+  });
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────
+rc();
+loadSaved();
+rc(); // recalc after restore in case fleet fields changed
+updateProgress();
+updateSectionCounters();
+attachAutoSave();
+</script>
+</body>
+</html>
